@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSocket and SSE realtime sample</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>WebSocket and SSE realtime sample is running</h1>
+      <p>Characterizes how App Service Builder handles long-lived connections. Plain <code>node:http</code> + <code>ws</code>.</p>
+      <nav aria-label="Test routes">
+        <a href="/api/health">/api/health</a>
+        <a href="/api/version">/api/version</a>
+        <a href="/middleware-check">/middleware-check</a>
+        <a href="/api/stream">/api/stream</a>
+        <a href="/api/long-poll?wait=5">/api/long-poll?wait=5</a>
+        <a href="/api/connections">/api/connections</a>
+        <a href="/sse/heartbeat?interval=15">/sse/heartbeat?interval=15</a>
+        <a href="/sse/silent?after=120">/sse/silent?after=120</a>
+        <code>/ws</code>
+      </nav>
+    </header>
+
+    <section aria-labelledby="ws-title">
+      <h2 id="ws-title">WebSocket <code>/ws</code></h2>
+      <p>Echo, broadcast to every connected client, server pings, and uptime reported on close. Open this page in two tabs to see broadcast.</p>
+      <div class="controls">
+        <button type="button" id="ws-connect">Connect</button>
+        <label>Message <input id="ws-text" value="hello"></label>
+        <button type="button" id="ws-echo">Echo</button>
+        <button type="button" id="ws-broadcast">Broadcast</button>
+        <button type="button" id="ws-bye">Close (server reports uptime)</button>
+      </div>
+      <pre id="ws-log" class="log" role="log" aria-live="polite" tabindex="0"></pre>
+    </section>
+
+    <section aria-labelledby="hb-title">
+      <h2 id="hb-title">SSE heartbeat <code>/sse/heartbeat</code></h2>
+      <p>Comment heartbeat every <em>interval</em> seconds, data event every 5 s, <code>retry:</code>, and <code>Last-Event-ID</code> resume on reconnect.</p>
+      <div class="controls">
+        <label>Interval (s) <input id="hb-interval" type="number" min="1" max="600" value="15"></label>
+        <button type="button" id="hb-start">Start</button>
+        <button type="button" id="hb-stop">Stop</button>
+      </div>
+      <pre id="hb-log" class="log" role="log" aria-live="polite" tabindex="0"></pre>
+    </section>
+
+    <section aria-labelledby="silent-title">
+      <h2 id="silent-title">SSE silent <code>/sse/silent</code></h2>
+      <p>One event, then silence for <em>after</em> seconds, then a second event. Behind a 100 s idle timeout, silences longer than 100 s should be cut.</p>
+      <div class="controls">
+        <label>After (s) <input id="silent-after" type="number" min="1" max="3600" value="120"></label>
+        <button type="button" id="silent-start">Start</button>
+      </div>
+      <pre id="silent-log" class="log" role="log" aria-live="polite" tabindex="0"></pre>
+    </section>
+
+    <section aria-labelledby="stream-title">
+      <h2 id="stream-title">Chunked stream and long poll</h2>
+      <div class="controls">
+        <button type="button" id="stream-start">Read /api/stream</button>
+        <label>Wait (s) <input id="lp-wait" type="number" min="0" max="900" value="30"></label>
+        <button type="button" id="lp-start">Start long poll</button>
+        <button type="button" id="conn-refresh">Refresh /api/connections</button>
+      </div>
+      <pre id="misc-log" class="log" role="log" aria-live="polite" tabindex="0"></pre>
+    </section>
+  </main>
+</body>
+</html>

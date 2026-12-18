@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+section {
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  margin-top: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+input {
+  width: 8rem;
+}
+
+.log {
+  min-height: 6rem;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.75rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}

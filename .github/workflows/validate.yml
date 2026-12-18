@@ -1,0 +1,40 @@
+name: Validate websocket-sse sample
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - name: Run verify.ps1 fast suite against a local server
+        shell: pwsh
+        run: |
+          $env:PORT = "8080"
+          $server = Start-Process node -ArgumentList "src/server.js" -PassThru
+          try {
+            $ready = $false
+            foreach ($attempt in 1..30) {
+              try { Invoke-RestMethod http://localhost:8080/api/health | Out-Null; $ready = $true; break } catch { Start-Sleep -Seconds 1 }
+            }
+            if (-not $ready) { throw "Server did not become healthy." }
+            ./scripts/verify.ps1 -BaseUrl http://localhost:8080
+          }
+          finally {
+            Stop-Process -Id $server.Id
+          }

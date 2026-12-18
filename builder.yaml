@@ -1,0 +1,10 @@
+components:
+  - name: web
+    role: web
+    platform: nodejs
+    platformVersion: "24"
+    path: /
+    run:
+      port: 8080
+      start: npm start
+      healthCheckPath: /api/health
